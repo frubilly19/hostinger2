@@ -1,0 +1,337 @@
+[
+  {
+    "id": "q001",
+    "sql": "SELECT id, sequence, rules_json FROM rule_versions WHERE status = 'reviewed' ORDER BY sequence DESC LIMIT 1",
+    "parts": [
+      "SELECT id, sequence, rules_json FROM adpilot_hostinger.rule_versions WHERE status = 'reviewed' ORDER BY sequence DESC LIMIT 1"
+    ],
+    "read": true
+  },
+  {
+    "id": "q002",
+    "sql": "SELECT r.id,r.audit_id,r.report_index,r.created_at,r.status,a.email FROM human_reviews r LEFT JOIN customer_accounts a ON a.user_id=r.user_id ORDER BY r.created_at DESC,r.id DESC LIMIT 101 OFFSET ?",
+    "parts": [
+      "SELECT r.id,r.audit_id,r.report_index,r.created_at,r.status,a.email FROM adpilot_hostinger.human_reviews r LEFT JOIN adpilot_hostinger.customer_accounts a ON a.user_id=r.user_id ORDER BY r.created_at DESC,r.id DESC LIMIT 101 OFFSET ",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q003",
+    "sql": "SELECT r.report_index,a.storage_prefix FROM human_reviews r JOIN customer_audits a ON a.id=r.audit_id AND a.user_id=r.user_id WHERE r.id=?",
+    "parts": [
+      "SELECT r.report_index,a.storage_prefix FROM adpilot_hostinger.human_reviews r JOIN adpilot_hostinger.customer_audits a ON a.id=r.audit_id AND a.user_id=r.user_id WHERE r.id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q004",
+    "sql": "SELECT f.id,f.name,f.size,f.created_at,a.email AS owner_email FROM customer_files f LEFT JOIN customer_accounts a ON a.user_id=f.user_id WHERE f.name LIKE ? OR a.email LIKE ? ORDER BY f.created_at DESC,f.id DESC LIMIT 101 OFFSET ?",
+    "parts": [
+      "SELECT f.id,f.name,f.size,f.created_at,a.email AS owner_email FROM adpilot_hostinger.customer_files f LEFT JOIN adpilot_hostinger.customer_accounts a ON a.user_id=f.user_id WHERE f.name LIKE ",
+      " OR a.email LIKE ",
+      " ORDER BY f.created_at DESC,f.id DESC LIMIT 101 OFFSET ",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q005",
+    "sql": "SELECT * FROM customer_files WHERE id=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.customer_files WHERE id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q006",
+    "sql": "SELECT sequence,id,parent_id,status,origin,created_at,reviewed_at,note FROM rule_versions ORDER BY sequence DESC LIMIT 60",
+    "parts": [
+      "SELECT sequence,id,parent_id,status,origin,created_at,reviewed_at,note FROM adpilot_hostinger.rule_versions ORDER BY sequence DESC LIMIT 60"
+    ],
+    "read": true
+  },
+  {
+    "id": "q007",
+    "sql": "INSERT INTO rule_versions (id,parent_id,status,rules_json,origin,created_by,created_at,note) VALUES (?,?,?,?,?,?,?,?)",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.rule_versions (id,parent_id,status,rules_json,origin,created_by,created_at,note) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ")"
+    ],
+    "read": false
+  },
+  {
+    "id": "q008",
+    "sql": "SELECT * FROM rule_versions WHERE id = ?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.rule_versions WHERE id = ",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q009",
+    "sql": "INSERT INTO rule_versions (id,parent_id,status,rules_json,origin,created_by,created_at,reviewed_by,reviewed_at,note) VALUES (?,?,?,?,?,?,?,?,?,?)",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.rule_versions (id,parent_id,status,rules_json,origin,created_by,created_at,reviewed_by,reviewed_at,note) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ")"
+    ],
+    "read": false
+  },
+  {
+    "id": "q010",
+    "sql": "SELECT id,status,rules_json FROM rule_versions WHERE id = ?",
+    "parts": [
+      "SELECT id,status,rules_json FROM adpilot_hostinger.rule_versions WHERE id = ",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q011",
+    "sql": "INSERT INTO customer_accounts (user_id,email,created_at) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET email=excluded.email",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.customer_accounts (user_id,email,created_at) VALUES (",
+      ",",
+      ",",
+      ") ON CONFLICT(user_id) DO UPDATE SET email=excluded.email"
+    ],
+    "read": false
+  },
+  {
+    "id": "q012",
+    "sql": "SELECT * FROM customer_audits WHERE user_id=? AND draft_id=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.customer_audits WHERE user_id=",
+      " AND draft_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q013",
+    "sql": "UPDATE customer_accounts SET last_audit_at=?,audit_token=? WHERE user_id=? AND (last_audit_at IS NULL OR last_audit_at<=?)",
+    "parts": [
+      "UPDATE adpilot_hostinger.customer_accounts SET last_audit_at=",
+      ",audit_token=",
+      " WHERE user_id=",
+      " AND (last_audit_at IS NULL OR last_audit_at<=",
+      ")"
+    ],
+    "read": false
+  },
+  {
+    "id": "q014",
+    "sql": "SELECT last_audit_at,audit_token FROM customer_accounts WHERE user_id=?",
+    "parts": [
+      "SELECT last_audit_at,audit_token FROM adpilot_hostinger.customer_accounts WHERE user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q015",
+    "sql": "INSERT INTO customer_audits (id,user_id,created_at,report_count,storage_prefix,draft_id) VALUES (?,?,?,?,?,?)",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.customer_audits (id,user_id,created_at,report_count,storage_prefix,draft_id) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ")"
+    ],
+    "read": false
+  },
+  {
+    "id": "q016",
+    "sql": "UPDATE customer_accounts SET last_audit_at=NULL,audit_token=NULL WHERE user_id=? AND audit_token=?",
+    "parts": [
+      "UPDATE adpilot_hostinger.customer_accounts SET last_audit_at=NULL,audit_token=NULL WHERE user_id=",
+      " AND audit_token=",
+      ""
+    ],
+    "read": false
+  },
+  {
+    "id": "q017",
+    "sql": "SELECT email,created_at,last_audit_at FROM customer_accounts WHERE user_id=?",
+    "parts": [
+      "SELECT email,created_at,last_audit_at FROM adpilot_hostinger.customer_accounts WHERE user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q018",
+    "sql": "SELECT id,name,size,created_at FROM customer_files WHERE user_id=? ORDER BY created_at DESC",
+    "parts": [
+      "SELECT id,name,size,created_at FROM adpilot_hostinger.customer_files WHERE user_id=",
+      " ORDER BY created_at DESC"
+    ],
+    "read": true
+  },
+  {
+    "id": "q019",
+    "sql": "SELECT id,created_at,report_count FROM customer_audits WHERE user_id=? ORDER BY created_at DESC",
+    "parts": [
+      "SELECT id,created_at,report_count FROM adpilot_hostinger.customer_audits WHERE user_id=",
+      " ORDER BY created_at DESC"
+    ],
+    "read": true
+  },
+  {
+    "id": "q020",
+    "sql": "SELECT id,name FROM customer_files WHERE user_id=? AND upload_key=?",
+    "parts": [
+      "SELECT id,name FROM adpilot_hostinger.customer_files WHERE user_id=",
+      " AND upload_key=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q021",
+    "sql": "INSERT INTO customer_files (id,user_id,name,size,storage_key,created_at,upload_key) VALUES (?,?,?,?,?,?,?)",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.customer_files (id,user_id,name,size,storage_key,created_at,upload_key) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ")"
+    ],
+    "read": false
+  },
+  {
+    "id": "q022",
+    "sql": "SELECT * FROM customer_files WHERE id=? AND user_id=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.customer_files WHERE id=",
+      " AND user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q023",
+    "sql": "DELETE FROM customer_files WHERE id=? AND user_id=?",
+    "parts": [
+      "DELETE FROM adpilot_hostinger.customer_files WHERE id=",
+      " AND user_id=",
+      ""
+    ],
+    "read": false
+  },
+  {
+    "id": "q024",
+    "sql": "SELECT * FROM customer_audits WHERE draft_id=? AND user_id=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.customer_audits WHERE draft_id=",
+      " AND user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q025",
+    "sql": "SELECT audit_token FROM customer_accounts WHERE user_id=?",
+    "parts": [
+      "SELECT audit_token FROM adpilot_hostinger.customer_accounts WHERE user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q026",
+    "sql": "SELECT * FROM customer_audits WHERE id=? AND user_id=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.customer_audits WHERE id=",
+      " AND user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q027",
+    "sql": "INSERT INTO human_reviews (id,audit_id,report_index,user_id,created_at,status) VALUES (?,?,?,?,?,?) ON CONFLICT(audit_id,report_index,user_id) DO NOTHING",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.human_reviews (id,audit_id,report_index,user_id,created_at,status) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ") ON CONFLICT(audit_id,report_index,user_id) DO NOTHING"
+    ],
+    "read": false
+  },
+  {
+    "id": "q028",
+    "sql": "SELECT id,status,created_at FROM human_reviews WHERE audit_id=? AND report_index=? AND user_id=?",
+    "parts": [
+      "SELECT id,status,created_at FROM adpilot_hostinger.human_reviews WHERE audit_id=",
+      " AND report_index=",
+      " AND user_id=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q029",
+    "sql": "SELECT * FROM provider_settings WHERE provider=?",
+    "parts": [
+      "SELECT * FROM adpilot_hostinger.provider_settings WHERE provider=",
+      ""
+    ],
+    "read": true
+  },
+  {
+    "id": "q030",
+    "sql": "INSERT INTO provider_settings (provider,sealed_key,model,enabled,updated_at,updated_by) VALUES (?,?,?,?,?,?) ON CONFLICT(provider) DO UPDATE SET sealed_key=excluded.sealed_key,model=excluded.model,enabled=excluded.enabled,updated_at=excluded.updated_at,updated_by=excluded.updated_by",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.provider_settings (provider,sealed_key,model,enabled,updated_at,updated_by) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ") ON CONFLICT(provider) DO UPDATE SET sealed_key=excluded.sealed_key,model=excluded.model,enabled=excluded.enabled,updated_at=excluded.updated_at,updated_by=excluded.updated_by"
+    ],
+    "read": false
+  },
+  {
+    "id": "q031",
+    "sql": "INSERT INTO provider_settings (provider,sealed_key,model,enabled,updated_at,updated_by) VALUES (?,?,?,?,?,?) ON CONFLICT(provider) DO UPDATE SET sealed_key=NULL,enabled=0,updated_at=excluded.updated_at,updated_by=excluded.updated_by",
+    "parts": [
+      "INSERT INTO adpilot_hostinger.provider_settings (provider,sealed_key,model,enabled,updated_at,updated_by) VALUES (",
+      ",",
+      ",",
+      ",",
+      ",",
+      ",",
+      ") ON CONFLICT(provider) DO UPDATE SET sealed_key=NULL,enabled=0,updated_at=excluded.updated_at,updated_by=excluded.updated_by"
+    ],
+    "read": false
+  }
+]

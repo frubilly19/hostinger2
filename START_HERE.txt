@@ -1,0 +1,52 @@
+ADSPILOT STUDIO — HOSTINGER SETUP
+
+This is the COMPLETE website, not a patch. Its design and frontend files are unchanged.
+
+1. DATABASE SETUP
+   Open SUPABASE_SETUP.sql with Notepad.
+   Copy ALL THE CODE inside it into your existing Supabase project's SQL Editor.
+   Click Run. Do not enter just the filename.
+   This replaces the earlier patch's setup instructions and can be run again safely.
+
+2. GITHUB
+   Create a NEW private GitHub repository.
+   Upload all extracted files and folders directly at the repository root.
+   Do not upload the ZIP itself or an extra enclosing folder.
+   Connect this repository to your existing Hostinger Node.js website.
+
+3. HOSTINGER BUILD SETTINGS
+   Framework: Other
+   Runtime: Node.js
+   Node version: 22.x
+   Root directory: ./
+   Package manager: npm
+   Build command: npm run build
+   Output directory: leave blank
+   Entry file: scripts/dev.mjs
+   If a start command is requested: npm start
+
+4. HOSTINGER ENVIRONMENT VARIABLES
+   Required:
+   SUPABASE_URL = your existing Supabase project URL
+   SUPABASE_PUBLISHABLE_KEY = that project's publishable key
+   SUPABASE_SERVICE_ROLE_KEY = that project's legacy service_role key
+
+   Recommended:
+   ADPILOT_ADMIN_EMAIL = your admin email address
+   PUBLIC_ORIGIN = your exact HTTPS Hostinger preview website address
+
+   Keep these values private in Hostinger, never in GitHub.
+   You do NOT need DATABASE_URL or SUPABASE_DB_CA_CERT for this edition.
+   Do not set NODE_TLS_REJECT_UNAUTHORIZED=0.
+
+5. DEPLOY
+   Save the settings and deploy the latest commit.
+   Test the temporary website before changing your domain DNS.
+   Start with homepage, login, account page, a small upload and a new audit.
+   OpenAI is optional; README.md explains how to enable it.
+
+Your existing Supabase login accounts remain available.
+Old reports/files stored on ChatGPT's Cloudflare hosting are NOT transferred.
+Live Hostinger/Supabase testing is still required; no ZIP can guarantee an external hosting account's configuration.
+
+See README.md for details and VALIDATION.md for completed checks.
